@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * South Perth & Como colours. shadcn-svelte components read the standard
+ * names (--primary, --border, …); the site's own names (--brand, --sunset, …)
+ * stay for Leaflet pins and any page CSS that still uses them.
+ */
+:root {
+	--brand: #0f6e64; /* river teal */
+	--brand-dark: #0a4f48;
+	--brand-soft: #e3f1ee;
+	--sunset: #e8833a; /* sunset orange */
+	--sunset-dark: #b85f1f;
+	--ok: #1d7a3a;
+	--ok-soft: #dcf3e3;
+	--bad: #9b2c2c;
+	--bad-soft: #f6e1e1;
+	--warn: #7a5a00;
+	--warn-soft: #fff1c9;
+
+	--radius: 0.75rem;
+	--background: #f6f7f5;
+	--foreground: #1d2724;
+	--card: #ffffff;
+	--card-foreground: var(--foreground);
+	--popover: #ffffff;
+	--popover-foreground: var(--foreground);
+	--primary: var(--brand);
+	--primary-foreground: #ffffff;
+	--secondary: var(--brand-soft);
+	--secondary-foreground: var(--brand-dark);
+	--muted: #eef1ef;
+	--muted-foreground: #5d6b67;
+	--accent: var(--brand-soft);
+	--accent-foreground: var(--brand-dark);
+	--destructive: var(--bad);
+	--border: #d9e0dd;
+	--input: #cfd8d4;
+	--ring: var(--brand);
+	color-scheme: light;
+}
+
+@theme inline {
+	--color-brand: var(--brand);
+	--color-brand-dark: var(--brand-dark);
+	--color-brand-soft: var(--brand-soft);
+	--color-sunset: var(--sunset);
+	--color-sunset-dark: var(--sunset-dark);
+	--color-ok: var(--ok);
+	--color-ok-soft: var(--ok-soft);
+	--color-bad: var(--bad);
+	--color-bad-soft: var(--bad-soft);
+	--color-warn: var(--warn);
+	--color-warn-soft: var(--warn-soft);
+
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
+	body {
+		@apply bg-background text-foreground;
+		font-family:
+			system-ui,
+			-apple-system,
+			'Segoe UI',
+			Roboto,
+			sans-serif;
+		line-height: 1.45;
+	}
+	a {
+		color: var(--brand);
+	}
+	h1 {
+		@apply text-2xl font-bold tracking-tight;
+	}
+	h2 {
+		@apply text-lg font-bold;
+	}
+	/* Stops iOS zooming into a field when it gets focus. */
+	input,
+	select,
+	textarea {
+		font-size: 16px;
+	}
+}
+
+/* Plain fields not yet moved to components (holding page, site status). */
+@layer components {
+	.field-input {
+		@apply w-full min-w-0 rounded-md border border-input bg-card px-3 py-2 text-foreground;
+	}
+	.badge {
+		@apply inline-block rounded-full px-2 py-0.5 text-[0.72rem] font-bold tracking-wide uppercase;
+	}
+	.badge.open {
+		@apply bg-ok-soft text-ok;
+	}
+	.badge.closed {
+		@apply bg-bad-soft text-bad;
+	}
+	.badge.sample {
+		@apply bg-warn-soft text-warn;
+	}
+}
+
+/* Map pins (Leaflet divIcons) */
+.pin-wrap {
+	background: none;
+	border: none;
+}
+.pin {
+	width: 34px;
+	height: 34px;
+	border-radius: 50% 50% 50% 0;
+	transform: rotate(-45deg);
+	background: #fff;
+	border: 2px solid var(--brand);
+	display: grid;
+	place-items: center;
+	box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+	transition: transform 0.15s;
+}
+.pin span {
+	transform: rotate(45deg);
+	font-size: 16px;
+	line-height: 1;
+}
+.selected .pin {
+	background: var(--sunset);
+	border-color: var(--sunset-dark);
+	transform: rotate(-45deg) scale(1.25);
+}
